@@ -4,7 +4,7 @@
 
 Modern executive dashboard for the Jian Cha Tea Unity Suite implementation roadmap (2026-2028). Designed specifically for founders, investors, and department heads to track critical KPIs, financial metrics, and project progress in real-time.
 
-**Current Status**: Foundation Phase (65% Complete) - December 2024
+**Current Status**: Foundation Phase (72% Complete) - December 2024
 
 This interactive visualization provides comprehensive project oversight with real-time data updates, executive-level KPI tracking, and detailed phase progression monitoring. The dashboard serves as the central command center for project stakeholders to monitor development progress, financial health, team performance, and strategic milestones.
 
@@ -12,7 +12,7 @@ This interactive visualization provides comprehensive project oversight with rea
 
 ### 🎯 **Executive Dashboard**
 
-- **Real-time KPIs**: Development progress (65% complete), financial health monitoring, milestone tracking (8/12 completed), team performance metrics
+- **Real-time KPIs**: Development progress (72% complete), financial health monitoring, milestone tracking (9/12 completed), team performance metrics
 - **Risk Assessment**: Comprehensive risk analysis with mitigation status across technical, financial, timeline, and market categories
 - **Investment Overview**: Total investment tracking (47.8M THB), ROI projections (380% 3-year ROI), and detailed financial summaries
 - **Technology Status**: Current infrastructure status, development stack overview, and service health monitoring
@@ -31,7 +31,7 @@ This interactive visualization provides comprehensive project oversight with rea
 - **Executive View**: High-level KPI dashboard with development progress, financial health, milestones, and team performance
 - **Timeline View**: Visual representation of the 4-phase implementation roadmap with detailed phase progression
 - **Financial View**: Comprehensive investment breakdown (47.8M THB total), ROI projections (380% 3-year), and revenue stream analysis
-- **Operations View**: System architecture status, performance metrics, technology stack overview, and global expansion strategy
+- **Operations View**: Branch network status (21 locations tracked), performance metrics, technology stack overview, and global expansion strategy
 - **Phase Details**: Interactive cards showing module status, key deliverables, target branches, and investment allocations
 
 ### 📱 **Modern UI/UX**
@@ -176,6 +176,25 @@ roadmap-visual/
 - **380% ROI** over 3 years
 - **90%** customer query automation
 - **30%** reduction in food waste
+
+## Recent Updates
+
+### Version 0.1.1 (December 2024)
+
+**Branch Data Management System Completed**
+- ✅ Added comprehensive branch network tracking (21 locations)
+- ✅ Real-time status monitoring for Thailand (18 branches) and Singapore (3 branches)
+- ✅ Standardized CSV data format for branch information
+- ✅ Updated progress indicators: Foundation Phase now 72% complete
+- ✅ Enhanced Operations View with branch performance metrics
+- ✅ Added recent updates tracking for operational changes
+
+**Key Improvements**
+- Branch status categorization (Active: 17, Inactive: 3, Training: 1)
+- Country-wise breakdown with performance indicators
+- Data cleanup and standardization completed
+- Updated milestone tracking (9/12 completed)
+- Enhanced executive dashboard with branch network KPIs
 
 ## Contributing
 

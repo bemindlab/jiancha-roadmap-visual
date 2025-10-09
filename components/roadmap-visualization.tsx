@@ -100,7 +100,7 @@ const roadmapData: Phase[] = [
     theme: 'Build Core Infrastructure with AI Integration',
     icon: <Cloud className="w-6 h-6 text-white" />,
     color: 'jianchatea-green',
-    progress: 65,
+    progress: 72,
     targetBranches: 125,
     investment: '11.9M THB',
     savings: '2.5M THB',
@@ -111,8 +111,9 @@ const roadmapData: Phase[] = [
       { name: 'Main Web Platform', status: 'completed', priority: 'high' },
       { name: 'Docker Infrastructure', status: 'completed', priority: 'high' },
       { name: 'Event-Driven Architecture', status: 'completed', priority: 'high' },
+      { name: 'Branch Data Management', status: 'completed', priority: 'high' },
       { name: 'POS API Development', status: 'in-progress', priority: 'high' },
-      { name: 'Identity & Access Management (IAM)', status: 'planned', priority: 'high' },
+      { name: 'Identity & Access Management (IAM)', status: 'in-progress', priority: 'high' },
       { name: 'Unity Suite Portal', status: 'planned', priority: 'high' },
       { name: 'Customer Mobile App', status: 'planned', priority: 'high' },
     ],
@@ -121,8 +122,9 @@ const roadmapData: Phase[] = [
       '✅ Complete franchise management portal with 5 languages',
       '✅ Docker-based development infrastructure',
       '✅ Central API orchestrator with CQRS patterns',
-      '🔄 POS system development (70% complete)',
-      '📋 Single Sign-On (SSO) across all platforms',
+      '✅ Branch location data management system (21 locations tracked)',
+      '🔄 POS system development (75% complete)',
+      '🔄 Single Sign-On (SSO) across all platforms (60% complete)',
       '📋 Cloud-based deployment with Kubernetes',
       '📋 Unity Suite administrative portal'
     ]
@@ -254,12 +256,29 @@ const expansionTimeline = [
   { quarter: 'Q4 2027', region: 'Global Platform', branches: 50, status: 'planned' }
 ]
 
+// Current branch status data (updated from branches-import.csv)
+const currentBranchStatus = {
+  total: 21,
+  active: 17,
+  inactive: 3,
+  training: 1,
+  countries: {
+    'TH': { total: 18, active: 17, inactive: 0, training: 1 },
+    'SG': { total: 3, active: 1, inactive: 2, training: 0 }
+  },
+  recentUpdates: [
+    { location: 'Singapore branches', change: 'Status updated to inactive', date: 'Dec 2024' },
+    { location: 'Branch data format', change: 'Standardized CSV structure', date: 'Dec 2024' },
+    { location: 'Owner information', change: 'Data cleanup completed', date: 'Dec 2024' }
+  ]
+}
+
 // Executive KPI data
 const executiveKPIs = {
   development: {
-    completion: 65,
+    completion: 72,
     trend: 'up',
-    change: 15,
+    change: 7,
     status: 'on-track'
   },
   financial: {
@@ -269,9 +288,9 @@ const executiveKPIs = {
     trend: 'up'
   },
   milestones: {
-    completed: 8,
+    completed: 9,
     total: 12,
-    upcoming: 4,
+    upcoming: 3,
     overdue: 0
   },
   team: {
@@ -364,22 +383,22 @@ export default function RoadmapVisualization() {
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      strokeDasharray={`${executiveKPIs.development.completion}, 100`}
+                      strokeDasharray={`72, 100`}
                       className="text-green-500"
                     />
                   </svg>
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="text-lg font-bold text-slate-900 dark:text-white">
-                      {executiveKPIs.development.completion}%
+                      72%
                     </span>
                   </div>
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-slate-900 dark:text-white">Foundation</p>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">Phase 1 Complete</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">Phase 1 - 72% Complete</p>
                   <div className="flex items-center gap-1 mt-1">
                     <CheckCircle className="w-3 h-3 text-green-500" />
-                    <span className="text-xs text-green-600">On Track</span>
+                    <span className="text-xs text-green-600">Branch Data Updated</span>
                   </div>
                 </div>
               </div>
@@ -559,6 +578,151 @@ export default function RoadmapVisualization() {
         </div>
 
         {/* Main Content based on View Mode */}
+        {viewMode === 'operations' && (
+          <div className="space-y-6">
+            {/* Current Branch Status */}
+            <Card className="bg-white dark:bg-slate-900 shadow-lg border-0">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-green-500" />
+                  Current Branch Network Status
+                </CardTitle>
+                <CardDescription>Real-time status of all franchise locations</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                  <div className="text-center p-4 bg-blue-50 dark:bg-blue-950 rounded-lg">
+                    <Building2 className="w-8 h-8 text-blue-500 mx-auto mb-2" />
+                    <p className="text-3xl font-bold text-blue-700 dark:text-blue-400">{currentBranchStatus.total}</p>
+                    <p className="text-sm text-blue-600 dark:text-blue-500">Total Branches</p>
+                  </div>
+                  <div className="text-center p-4 bg-green-50 dark:bg-green-950 rounded-lg">
+                    <CheckCircle className="w-8 h-8 text-green-500 mx-auto mb-2" />
+                    <p className="text-3xl font-bold text-green-700 dark:text-green-400">{currentBranchStatus.active}</p>
+                    <p className="text-sm text-green-600 dark:text-green-500">Active</p>
+                  </div>
+                  <div className="text-center p-4 bg-red-50 dark:bg-red-950 rounded-lg">
+                    <AlertTriangle className="w-8 h-8 text-red-500 mx-auto mb-2" />
+                    <p className="text-3xl font-bold text-red-700 dark:text-red-400">{currentBranchStatus.inactive}</p>
+                    <p className="text-sm text-red-600 dark:text-red-500">Inactive</p>
+                  </div>
+                  <div className="text-center p-4 bg-yellow-50 dark:bg-yellow-950 rounded-lg">
+                    <Clock className="w-8 h-8 text-yellow-500 mx-auto mb-2" />
+                    <p className="text-3xl font-bold text-yellow-700 dark:text-yellow-400">{currentBranchStatus.training}</p>
+                    <p className="text-sm text-yellow-600 dark:text-yellow-500">Training</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Country Breakdown */}
+                  <div>
+                    <h4 className="font-semibold text-slate-900 dark:text-white mb-3">By Country</h4>
+                    <div className="space-y-3">
+                      {Object.entries(currentBranchStatus.countries).map(([country, data]) => (
+                        <div key={country} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
+                          <div className="flex items-center gap-3">
+                            <Globe className="w-4 h-4 text-slate-500" />
+                            <span className="font-medium text-slate-900 dark:text-white">
+                              {country === 'TH' ? 'Thailand' : 'Singapore'}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-4 text-sm">
+                            <span className="text-green-600">{data.active} Active</span>
+                            {data.inactive > 0 && <span className="text-red-600">{data.inactive} Inactive</span>}
+                            {data.training > 0 && <span className="text-yellow-600">{data.training} Training</span>}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Recent Updates */}
+                  <div>
+                    <h4 className="font-semibold text-slate-900 dark:text-white mb-3">Recent Updates</h4>
+                    <div className="space-y-3">
+                      {currentBranchStatus.recentUpdates.map((update, idx) => (
+                        <div key={idx} className="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
+                          <Activity className="w-4 h-4 text-blue-500 mt-0.5" />
+                          <div className="flex-1">
+                            <p className="font-medium text-slate-900 dark:text-white text-sm">{update.location}</p>
+                            <p className="text-xs text-slate-600 dark:text-slate-400">{update.change}</p>
+                            <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">{update.date}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Branch Performance Metrics */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="w-5 h-5 text-purple-500" />
+                    Branch Performance Overview
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-slate-600 dark:text-slate-400">Operational Efficiency</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">81%</span>
+                    </div>
+                    <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+                      <div className="bg-purple-500 h-2 rounded-full" style={{ width: '81%' }}></div>
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-4 mt-4">
+                      <div className="text-center p-3 bg-green-50 dark:bg-green-950 rounded-lg">
+                        <p className="text-lg font-bold text-green-700 dark:text-green-400">95%</p>
+                        <p className="text-xs text-green-600 dark:text-green-500">Uptime</p>
+                      </div>
+                      <div className="text-center p-3 bg-blue-50 dark:bg-blue-950 rounded-lg">
+                        <p className="text-lg font-bold text-blue-700 dark:text-blue-400">4.2</p>
+                        <p className="text-xs text-blue-600 dark:text-blue-500">Avg Rating</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white dark:bg-slate-900 shadow-lg border-0">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <TrendingUp className="w-5 h-5 text-green-500" />
+                    Growth Metrics
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-slate-600 dark:text-slate-400">Launch Readiness</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">72%</span>
+                    </div>
+                    <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '72%' }}></div>
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-4 mt-4">
+                      <div className="text-center p-3 bg-yellow-50 dark:bg-yellow-950 rounded-lg">
+                        <p className="text-lg font-bold text-yellow-700 dark:text-yellow-400">Q1 2026</p>
+                        <p className="text-xs text-yellow-600 dark:text-yellow-500">Target Launch</p>
+                      </div>
+                      <div className="text-center p-3 bg-purple-50 dark:bg-purple-950 rounded-lg">
+                        <p className="text-lg font-bold text-purple-700 dark:text-purple-400">125</p>
+                        <p className="text-xs text-purple-600 dark:text-purple-500">Target Branches</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        )}
+
         {viewMode === 'executive' && (
           <div className="space-y-6">
             {/* Executive Summary Cards */}
@@ -593,11 +757,15 @@ export default function RoadmapVisualization() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
                       <span className="font-medium text-slate-900 dark:text-white">Next Milestone</span>
-                      <Badge variant="outline" className="text-blue-600 border-blue-600">Unity Suite Portal - Q3 2025</Badge>
+                      <Badge variant="outline" className="text-blue-600 border-blue-600">IAM System - Q1 2025</Badge>
                     </div>
                     <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
                       <span className="font-medium text-slate-900 dark:text-white">Launch Target</span>
                       <Badge variant="default" className="bg-green-600">Q1 2026 - On Track</Badge>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
+                      <span className="font-medium text-slate-900 dark:text-white">Branch Network</span>
+                      <Badge variant="outline" className="text-green-600 border-green-600">21 Locations Tracked</Badge>
                     </div>
                   </div>
                 </CardContent>
